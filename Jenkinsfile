@@ -5,7 +5,8 @@
 pipeline {
   agent {
     kubernetes {
-      defaultContainer 'gradle'
+      // defaultContainer 를 두지 않는다. checkout scm 은 git 이 있는
+      // jnlp 에이전트 컨테이너에서 돌아야 한다. gradle 이미지에는 git 이 없다.
       // 운영 서비스(resale)와 노드를 공유한다.
       // 제한 없는 컨테이너는 BestEffort 가 되어 노드 메모리를 밀 수 있다.
       // 모든 컨테이너에 requests 와 limits 를 둔다.
@@ -87,7 +88,9 @@ spec:
 
     stage('Test') {
       steps {
-        sh './gradlew test --no-daemon --console=plain'
+        container('gradle') {
+          sh './gradlew test --no-daemon --console=plain'
+        }
       }
       post {
         always {
@@ -98,8 +101,10 @@ spec:
 
     stage('Package') {
       steps {
-        sh './gradlew bootJar --no-daemon --console=plain'
-        sh 'ls -lh build/libs/'
+        container('gradle') {
+          sh './gradlew bootJar --no-daemon --console=plain'
+          sh 'ls -lh build/libs/'
+        }
       }
     }
 
