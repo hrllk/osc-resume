@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: osc-resume
+  thymeleaf:
+    cache: true
+
+server:
+  port: 8080
+  shutdown: graceful
+
+# 쿠버네티스 프로브용. readiness 가 없으면 롤아웃이 준비 안 된 파드로 트래픽을 보낸다.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+resume:
+  path: resume.yaml

@@ -1,0 +1,38 @@
+plugins {
+	id "java"
+	id "org.springframework.boot" version "4.1.1"
+	id "io.spring.dependency-management" version "1.1.7"
+}
+
+group = "org.jgitkins"
+version = "0.0.1-SNAPSHOT"
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation "org.springframework.boot:spring-boot-starter-webmvc"
+	implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
+	implementation "org.springframework.boot:spring-boot-starter-actuator"
+	implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml"
+	implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
+
+	testImplementation "org.springframework.boot:spring-boot-starter-test"
+	// Boot 4 는 MockMvc 자동설정을 webmvc-test 스타터로 분리했다. starter-test 에 없다.
+	testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named("test") {
+	useJUnitPlatform()
+	testLogging {
+		events "passed", "failed", "skipped"
+	}
+}

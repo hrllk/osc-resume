@@ -1,0 +1,114 @@
+:root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e5e5e5;
+    --accent: #2b5fa8;
+    --bg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #e8e8e8;
+        --muted: #9a9a9a;
+        --line: #2e2e2e;
+        --accent: #7aa9e8;
+        --bg: #161616;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo",
+        "Noto Sans KR", "Segoe UI", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem 4rem;
+}
+
+.head { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; }
+
+h1 { font-size: 2rem; margin: 0; letter-spacing: -0.02em; }
+
+.headline { color: var(--muted); margin: 0.4rem 0 0.9rem; }
+
+.sep { opacity: 0.4; margin: 0 0.4rem; }
+
+.links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+    display: inline-block;
+}
+
+.links a:hover { border-color: var(--accent); }
+
+h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 2.5rem 0 1rem;
+    font-weight: 600;
+}
+
+.summary { margin: 0; }
+
+.job { margin-bottom: 2.25rem; }
+
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+
+.job h3 { font-size: 1.05rem; margin: 0; }
+
+.position { color: var(--muted); font-weight: 400; margin-left: 0.5rem; font-size: 0.95rem; }
+
+.period { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+.duration { opacity: 0.75; }
+
+.badge {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 3px;
+    padding: 0.05rem 0.4rem;
+    font-size: 0.7rem;
+    margin-left: 0.35rem;
+    vertical-align: 1px;
+}
+
+.job-summary { color: var(--muted); margin: 0.35rem 0 0.6rem; font-size: 0.95rem; }
+
+.job ul { margin: 0; padding-left: 1.1rem; }
+
+.job li { margin-bottom: 0.4rem; }
+
+.skills > div { display: flex; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+
+.skills dt { flex: 0 0 11rem; font-weight: 600; font-size: 0.9rem; }
+
+.skills dd { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+footer {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 34rem) {
+    main { padding-top: 2.25rem; }
+    .skills > div { flex-direction: column; gap: 0.1rem; }
+    .skills dt { flex: none; }
+}

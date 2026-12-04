@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${resume.name()} — ${resume.headline()}|">이력서</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main>
+    <header class="head">
+        <h1 th:text="${resume.name()}">이름</h1>
+        <p class="headline">
+            <span th:text="${resume.headline()}">직무</span>
+            <span class="sep">·</span>
+            <span th:text="|경력 ${totalCareer}|">경력</span>
+        </p>
+        <nav class="links">
+            <a th:each="link : ${resume.links()}"
+               th:href="${link.url()}" th:text="${link.label()}" rel="noopener" target="_blank">링크</a>
+        </nav>
+    </header>
+
+    <section th:if="${resume.summary()}">
+        <h2>경력 요약</h2>
+        <p class="summary" th:text="${resume.summary()}">요약</p>
+    </section>
+
+    <section>
+        <h2>경력</h2>
+        <article class="job" th:each="exp : ${experiences}">
+            <div class="job-head">
+                <h3>
+                    <span th:text="${exp.company()}">회사</span>
+                    <span class="position" th:text="${exp.position()}">직책</span>
+                </h3>
+                <div class="period">
+                    <span th:text="${exp.periodLabel()}">기간</span>
+                    <span class="duration" th:text="|(${exp.durationLabel(today)})|">개월</span>
+                    <span class="badge" th:if="${exp.period().ongoing()}">재직 중</span>
+                </div>
+            </div>
+            <p class="job-summary" th:text="${exp.summary()}">요약</p>
+            <ul>
+                <li th:each="h : ${exp.highlights()}" th:text="${h}">항목</li>
+            </ul>
+        </article>
+    </section>
+
+    <section th:if="${!resume.skills().isEmpty()}">
+        <h2>기술</h2>
+        <dl class="skills">
+            <div th:each="s : ${resume.skills()}">
+                <dt th:text="${s.label()}">분류</dt>
+                <dd th:text="${s.details()}">내용</dd>
+            </div>
+        </dl>
+    </section>
+
+    <footer>
+        <span th:text="|기준 ${today}|">기준</span>
+        <span class="sep">·</span>
+        <span>Jenkins → GHCR → Argo CD 로 배포됨</span>
+    </footer>
+</main>
+</body>
+</html>
