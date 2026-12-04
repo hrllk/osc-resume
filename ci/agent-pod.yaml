@@ -1,0 +1,48 @@
+# Jenkins agent pod. Jenkinsfile 이 yamlFile 로 읽는다.
+#
+# 운영 서비스(resale)와 노드를 공유한다. 제한 없는 컨테이너는 BestEffort 가 되어
+# 노드 메모리를 밀고 kubelet 이 운영 파드를 먼저 축출한다.
+# 모든 컨테이너에 requests 와 limits 를 둔다.
+apiVersion: v1
+kind: Pod
+spec:
+  securityContext:
+    fsGroup: 1000
+  containers:
+    # checkout 은 git 이 있는 jnlp 컨테이너가 받는다. 여기에는 git 이 없다.
+    - name: gradle
+      image: eclipse-temurin:21-jdk
+      command: ["sleep"]
+      args: ["infinity"]
+      env:
+        - name: GRADLE_USER_HOME
+          value: /home/jenkins/agent/.gradle
+      resources:
+        requests: { cpu: "500m", memory: "1Gi" }
+        limits:   { memory: "3Gi" }
+
+    # 도커 소켓을 마운트하지 않는다. 소켓 마운트는 빌드 컨테이너에 호스트 root 를 주는 것과 같다.
+    - name: kaniko
+      image: gcr.io/kaniko-project/executor:debug
+      # 이 이미지의 entrypoint 는 executor 다. 그대로 두면 파드가 즉시 끝난다.
+      command: ["/busybox/cat"]
+      tty: true
+      resources:
+        requests: { cpu: "500m", memory: "1Gi" }
+        limits:   { memory: "3Gi" }
+      volumeMounts:
+        - name: docker-config
+          mountPath: /kaniko/.docker
+
+    # git 과 kustomize 가 모두 필요하다. 하나만 있는 이미지를 쓰면 promote 가 깨진다.
+    - name: tools
+      image: alpine/k8s:1.31.0
+      command: ["sleep"]
+      args: ["infinity"]
+      resources:
+        requests: { cpu: "100m", memory: "256Mi" }
+        limits:   { memory: "512Mi" }
+
+  volumes:
+    - name: docker-config
+      emptyDir: {}
