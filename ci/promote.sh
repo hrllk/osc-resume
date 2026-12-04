@@ -14,7 +14,7 @@ if [ "$REMOTE_HEAD" != "$GIT_SHA" ]; then
 fi
 
 rm -rf deploy-repo
-git clone --depth 1 "https://${GHCR_USR}:${GHCR_PSW}@${DEPLOY_REPO}" deploy-repo
+git clone --depth 1 "https://${DEPLOY_USR}:${DEPLOY_PSW}@${DEPLOY_REPO}" deploy-repo
 
 cd deploy-repo/overlays/prod
 kustomize edit set image "${IMAGE}=${IMAGE}:${TAG}"

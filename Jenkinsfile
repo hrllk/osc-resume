@@ -17,7 +17,8 @@ pipeline {
     IMAGE       = 'ghcr.io/hrllk/osc-resume'
     SOURCE_REPO = 'https://github.com/hrllk/osc-resume.git'
     DEPLOY_REPO = 'github.com/hrllk/osc-resume-deploy.git'
-    GHCR        = credentials('ghcr')
+    GHCR        = credentials('ghcr')         // 레지스트리 push 전용
+    DEPLOY      = credentials('deploy-repo')  // 설정 저장소 쓰기 전용
   }
 
   stages {
