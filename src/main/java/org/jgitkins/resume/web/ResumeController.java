@@ -18,13 +18,14 @@ public class ResumeController {
         this.clock = clock;
     }
 
-    @GetMapping("/")
-    public String index(Model model) {
+    // 루트는 static/index.html 이 맡는다. 파이프라인 안내 페이지다.
+    @GetMapping("/resume")
+    public String resume(Model model) {
         YearMonth today = YearMonth.now(clock);
         model.addAttribute("resume", resume);
         model.addAttribute("experiences", resume.experiencesLatestFirst());
         model.addAttribute("totalCareer", resume.totalCareerLabel(today));
         model.addAttribute("today", today);
-        return "index";
+        return "resume";
     }
 }
