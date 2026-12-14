@@ -27,5 +27,6 @@ public class ResumeController {
         model.addAttribute("totalCareer", resume.totalCareerLabel(today));
         model.addAttribute("today", today);
         return "resume";
+
     }
 }
